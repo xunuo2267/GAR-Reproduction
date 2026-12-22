@@ -1,0 +1,55 @@
+{
+  "commit": "981c33cc589bd58559ea162b6cb7e4d42cbf3338",
+  "files": {
+    "main.py": {
+      "upstream": "2859959b27010d93ee7a12cb321dc10735bc8624660547c06126e05c2e80ec13",
+      "expected": "2859959b27010d93ee7a12cb321dc10735bc8624660547c06126e05c2e80ec13",
+      "eol": "original"
+    },
+    "utils.py": {
+      "upstream": "a9f31b62d203dd66ee8a20b0ddf069ff30b4395af9c373b85870bdd98ef8e22c",
+      "expected": "a9f31b62d203dd66ee8a20b0ddf069ff30b4395af9c373b85870bdd98ef8e22c",
+      "eol": "original"
+    },
+    "models.py": {
+      "upstream": "a39567fec99c584aecbe29d41db058434bf74c6e3116dd5304bfc8c3ea5365b1",
+      "expected": "a39567fec99c584aecbe29d41db058434bf74c6e3116dd5304bfc8c3ea5365b1",
+      "eol": "original"
+    },
+    "loss.py": {
+      "upstream": "53243d91e8702a3857f72503698ee880f1e91c4053d996b5373e32e00eefcb04",
+      "expected": "53243d91e8702a3857f72503698ee880f1e91c4053d996b5373e32e00eefcb04",
+      "eol": "original"
+    },
+    "dataset.py": {
+      "upstream": "38322835127ad2e191921caa4a286aadbbb93654d2385669765c158602753822",
+      "expected": "38322835127ad2e191921caa4a286aadbbb93654d2385669765c158602753822",
+      "eol": "original"
+    },
+    "GAR-analysis.ipynb": {
+      "upstream": "54d042a4df25d3dcee5b461869d43999ca480faa7c6697b35c738e53e91518b7",
+      "expected": "54d042a4df25d3dcee5b461869d43999ca480faa7c6697b35c738e53e91518b7",
+      "eol": "original"
+    },
+    "data/CCS.npz": {
+      "upstream": "e8199924628f3f4502f0a48955d4619bb836d7d1c35b982e2da478b65d84caae",
+      "expected": "e8199924628f3f4502f0a48955d4619bb836d7d1c35b982e2da478b65d84caae",
+      "eol": "original"
+    },
+    "data/parkinson.npz": {
+      "upstream": "a09dc1d53a115e61fec4eaa16950f501366bf11b769ecf2bd0328f4314e7f697",
+      "expected": "a09dc1d53a115e61fec4eaa16950f501366bf11b769ecf2bd0328f4314e7f697",
+      "eol": "original"
+    },
+    "data/sine.npz": {
+      "upstream": "a3943c8615b419c7053a10dd9715d43f52fadc00c74d6efb24c1171794ad87e7",
+      "expected": "a3943c8615b419c7053a10dd9715d43f52fadc00c74d6efb24c1171794ad87e7",
+      "eol": "original"
+    },
+    "data/sq_sine.npz": {
+      "upstream": "d4d7e12acbdafda2d43868934f309916417f4f058357536ae2b97a93cf0830f1",
+      "expected": "d4d7e12acbdafda2d43868934f309916417f4f058357536ae2b97a93cf0830f1",
+      "eol": "original"
+    }
+  }
+}

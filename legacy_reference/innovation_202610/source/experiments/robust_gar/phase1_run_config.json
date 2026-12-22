@@ -1,0 +1,36 @@
+{
+  "experiment_id": "EXP-004",
+  "phase": "controlled_feasibility_training",
+  "scope": {
+    "dataset": "Wine Quality White",
+    "folds": [
+      0,
+      1
+    ],
+    "model_initialization_seed": 11,
+    "methods": [
+      "GAR",
+      "H-GAR",
+      "MH-GAR"
+    ],
+    "pollution_rates": [
+      0.0,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "planned_runs": 24,
+    "epochs_per_run": 100,
+    "alpha": 0.2,
+    "huber_kappa": 2.0,
+    "test_set_use": false,
+    "checkpoint_selection": "minimum clean validation MAE"
+  },
+  "optimizer": "SGD",
+  "initial_learning_rate": 0.1,
+  "momentum": 0.9,
+  "weight_decay": 0.0001,
+  "batch_size": 256,
+  "drop_last_train": true,
+  "scheduler": "MultiStepLR milestones=[50,75] gamma=0.1; step after each epoch"
+}

@@ -1,0 +1,31 @@
+{
+  "approval_id": "D-007-CCS-paper5-six-20261214",
+  "continuation_approval_id": "D-006/D-007-CCS-numerical-candidates",
+  "methods": ["Huber", "Focal-MAE", "Focal-MSE", "RankSim", "RNC", "ConR"],
+  "parameters": {
+    "Huber": [0.25, 1, 4],
+    "Focal-MAE": [0.25, 1, 4],
+    "Focal-MSE": [0.25, 1, 4],
+    "RankSim": [0.5, 1, 2],
+    "RNC": [1, 2, 4],
+    "ConR": [0.2, 1, 4]
+  },
+  "learning_rates": [0.1, 0.01, 0.001, 0.0001, 0.00001],
+  "weight_decays": [0.001, 0.0001, 0.00001],
+  "seed": 123, "folds": 5, "epochs": 100, "batch_size": 256,
+  "momentum": 0.9, "milestones": [50, 75], "gamma": 0.1,
+  "cpu_threads": 4, "interop_threads": 1, "workers": 0,
+  "startup_available_gib": 3.0, "stop_available_gib": 2.0,
+  "max_training_seconds": 28800,
+  "max_artifact_bytes": 4294967296,
+  "reference_run": "results/A/A2a_CCS/paper5/ccs_20261213_d006_io_resume",
+  "rank_python_rng": "Fresh unseeded Python state per author RankSim invocation, archived before training. Restore these states for replay, including tied-label draws on failed epochs.",
+  "rnc_schedule": "1-50 RnCLoss(feature,target); 51-100 MAE(prediction,target); same optimizer, scheduler and all 100 validation epochs.",
+  "error_metric_policy": "Preserve finite float32 results; on finite-input error arithmetic overflow cast both operands to float64 before subtraction and square, log fallback.",
+  "candidate_failure_policy": "Terminate confirmed numerical failure only; preserve audited pre-failure epoch candidates, replay remaining iterator RNG, continue plan. System/data/resource exceptions stop batch.",
+  "constant_correlation_policy": "Finite exactly constant predictions with nonconstant truth: null correlation with evidence; skip only that metric. Other nonfinite values follow candidate_failure_policy.",
+  "test_rng_policy": "consume one int64 CPU random draw per epoch, matching sealed sequential test iterator base seed",
+  "tie_rule": "first candidate in method/WD/LR/fold/trajectory/epoch order; strict comparisons using unrounded metrics",
+  "preprocessing": "author cached trX/trY cast to float32, no new scaler or split",
+  "comparison_level": "T: author-cache statistical comparison; cached preprocessing provenance unresolved"
+}

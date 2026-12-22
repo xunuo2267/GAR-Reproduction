@@ -1,0 +1,139 @@
+{
+  "experiment_id": "EXP-2026-10-14-ADAPTIVE-ALPHA-003",
+  "phase": "phase-1-seed-11",
+  "dataset": {
+    "name": "Wine Quality White",
+    "raw_csv_sha256": "76C3F809815C17C07212622F776311FAEB31E87610D52C26D87D6E361B169836",
+    "samples": 4898,
+    "features": 11,
+    "target": "quality",
+    "outer_split_seed": 123,
+    "outer_split_algorithm": "numpy legacy RandomState via np.random.seed + np.random.permutation",
+    "outer_train_samples": 3919,
+    "heldout_test_samples": 979,
+    "inner_validation": "KFold(n_splits=5, shuffle=False)",
+    "preprocessing_policy": "fit StandardScaler on each raw fold-training subset; transform only that fold's train and validation inputs during model selection",
+    "test_policy": "held out from preprocessing fitting, training, alpha selection, early stopping and model selection"
+  },
+  "model": {
+    "input_dim": 11,
+    "hidden_sizes": [
+      16,
+      32,
+      16,
+      8
+    ],
+    "activation": "ELU",
+    "output_dim": 1
+  },
+  "training": {
+    "seed": 11,
+    "epochs": 100,
+    "batch_size": 256,
+    "drop_last_train": true,
+    "optimizer": "SGD",
+    "momentum": 0.9,
+    "weight_decay": 0.0001,
+    "learning_rate": 0.1,
+    "scheduler": "MultiStepLR",
+    "milestones_epochs": [
+      50,
+      75
+    ],
+    "gamma": 0.1,
+    "scheduler_step_timing": "once after each completed training epoch",
+    "fold_train_sizes": [
+      3135,
+      3135,
+      3135,
+      3135,
+      3136
+    ],
+    "optimizer_steps_formula": "len(train_loader) * epochs",
+    "expected_loader_lengths": [
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "expected_total_steps_per_fold": [
+      1200,
+      1200,
+      1200,
+      1200,
+      1200
+    ],
+    "linear_schedule_step_unit": "optimizer_step",
+    "linear_schedule_total_steps_source": "runtime len(train_loader) * epochs; never hard-coded",
+    "linear_schedule_resets_each_fold": true,
+    "selection_metric": "validation MAE"
+  },
+  "loss": {
+    "returned_training_objective": "original_scaled_loss",
+    "monitoring_objective": "full_kl_loss",
+    "epsilon": 1e-07,
+    "components": "unchanged original GAR components",
+    "entropy_alpha_bounds": [
+      0.2,
+      3.0
+    ],
+    "entropy_input": "current batch detached component losses",
+    "entropy_update_frequency": "every optimizer step",
+    "ema": false
+  },
+  "runs": [
+    {
+      "run_id": "fixed_a0p2",
+      "family": "fixed",
+      "alpha": 0.2
+    },
+    {
+      "run_id": "fixed_a0p5",
+      "family": "fixed",
+      "alpha": 0.5
+    },
+    {
+      "run_id": "fixed_a1p0",
+      "family": "fixed",
+      "alpha": 1.0
+    },
+    {
+      "run_id": "fixed_a2p0",
+      "family": "fixed",
+      "alpha": 2.0
+    },
+    {
+      "run_id": "fixed_a3p0",
+      "family": "fixed",
+      "alpha": 3.0
+    },
+    {
+      "run_id": "linear_2p0_to_0p3",
+      "family": "linear",
+      "start": 2.0,
+      "end": 0.3
+    },
+    {
+      "run_id": "linear_0p3_to_2p0",
+      "family": "linear",
+      "start": 0.3,
+      "end": 2.0
+    },
+    {
+      "run_id": "entropy_h0p4",
+      "family": "entropy",
+      "target_entropy": 0.4
+    },
+    {
+      "run_id": "entropy_h0p6",
+      "family": "entropy",
+      "target_entropy": 0.6
+    },
+    {
+      "run_id": "entropy_h0p8",
+      "family": "entropy",
+      "target_entropy": 0.8
+    }
+  ]
+}

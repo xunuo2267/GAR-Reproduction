@@ -1,0 +1,43 @@
+{
+  "type": "ExternalInterruption",
+  "status": "stopped",
+  "post_event_report": true,
+  "automatic_restart": false,
+  "manual_pause": true,
+  "observed_absent_at": "2026-12-20T02:21:05.997342+08:00",
+  "exact_exit_time": null,
+  "suspended_at": "2026-12-20T02:19:56.583079+08:00",
+  "manual_evidence_sha256": {
+    "pause_20261220.json": "3f1e39fa4686b786fac8e194688af59a508c71fa2ada4a6a4046d0f299c4d001",
+    "stop_confirmed_20261220.json": "eed3a1d2c65bf914203f74d2b0724da8102c5b96db9a0fafcd5dde24e18c787f"
+  },
+  "message": "按负责人要求暂停，自动续跑已关闭。第 909 项已保存至第 27 轮，获新授权后可从第 28 轮继续。",
+  "clock_guard_seconds": 70,
+  "elapsed_seconds": 22375.57699999999,
+  "model_sha256": "d9b29362b70fa7a5ceb7fff88c0839db4efbdcf19e26ffefa3105216cb8b6ebd",
+  "min_available_bytes": 1800617984,
+  "sha256": {
+    "manifest.json": "3fe9d08716fc5050da15c7f9819f0fca07e8b299f97d89e90cdc1f6cc9da41fc",
+    "progress.json": "09112661f819e50e699af15a063cfa4ecca2d81c74777424b032a7a87eda169a",
+    "timing.jsonl": "6c769645089f69a5f142f613d350eaa5dd853f450d657485a3aed2538619fac1",
+    "rank_call_states.pt": "4d74f534b984600a84f9c16662d627b77c958583bc5182112e20f683a4fb5f30"
+  },
+  "artifacts_bytes": 3512566262,
+  "peak_rss_bytes": 260300800,
+  "progress_sha256": "09112661f819e50e699af15a063cfa4ecca2d81c74777424b032a7a87eda169a",
+  "task": {
+    "task_id": "RNC_lr0_wd0_f2_t2",
+    "method": "RNC",
+    "lr": 0.1,
+    "weight_decay": 0.001,
+    "fold": 2,
+    "trajectory": 2,
+    "parameter": 4,
+    "call_id": "RNC_lr0_wd0",
+    "call_start": false
+  },
+  "completed_fits": 698,
+  "failed_fits": 210,
+  "processed_fits": 908,
+  "epoch": 27
+}

@@ -1,0 +1,67 @@
+{
+  "experiment_id": "EXP-004",
+  "title": "Robust-GAR algorithm and mathematical unit tests",
+  "stage": "candidate_implementation_and_protocol_preparation",
+  "hyperparameter_search_enabled": false,
+  "data": {
+    "dataset": "Wine Quality White",
+    "raw_csv_sha256": "76C3F809815C17C07212622F776311FAEB31E87610D52C26D87D6E361B169836",
+    "outer_split_seed": 123,
+    "fixed_folds_for_first_candidate_round": [
+      0,
+      1
+    ],
+    "preprocessing": "per-fold StandardScaler fit on raw fold-training features only; transform validation features with that fitted scaler; never fit on validation/test",
+    "validation_labels": "clean and unchanged",
+    "test_set_policy": "never read for fit, training, tuning, early stopping or model selection"
+  },
+  "loss": {
+    "methods": [
+      "GAR",
+      "H-GAR",
+      "MH-GAR"
+    ],
+    "alpha": 0.2,
+    "epsilon": 1e-07,
+    "pearson_and_mae": "unchanged from frozen GAR",
+    "aggregation_training": "original detached max-scaled GAR objective",
+    "aggregation_monitor": "complete KL-DRO log-sum-exp objective",
+    "huber_kappa": 2.0,
+    "label_scale": "(Q0.75(clean_train_labels)-Q0.25(clean_train_labels))/1.349",
+    "zero_scale_fallback": "clean current fold training-label population standard deviation; if zero, 1.0 label unit; record which rule triggered",
+    "m_center_solver": "monotone-score bisection with explicit stationarity tolerance, convergence result and exception on failure"
+  },
+  "pollution": {
+    "rates": [
+      0.0,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "selected_count_rule": "floor(rate * fold_train_size)",
+    "selection": "without replacement from current fold-training positions",
+    "perturbation": "independent equiprobable +5*s_y or -5*s_y per selected sample",
+    "pollution_seed_base": 41000,
+    "seed_formula": "41000 + 100*fold + integer_percent_rate",
+    "shared_file_rule": "all three methods at the same fold/rate read one identical saved corruption artifact"
+  },
+  "training": {
+    "model_architecture": "11-16-32-16-8-1 ELU",
+    "model_initialization_seed": 11,
+    "dataloader_shuffle_seed": 11,
+    "epochs": 100,
+    "batch_size": 256,
+    "train_drop_last": true,
+    "optimizer": "SGD",
+    "learning_rate": 0.1,
+    "momentum": 0.9,
+    "weight_decay": 0.0001,
+    "scheduler": "MultiStepLR",
+    "milestones": [
+      50,
+      75
+    ],
+    "gamma": 0.1,
+    "checkpoint_selection": "clean validation MAE"
+  }
+}

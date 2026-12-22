@@ -1,0 +1,52 @@
+{
+  "experiment_id": "EXP-004-PHASE2C",
+  "dataset": "Wine Quality White",
+  "approved_training_seeds": [
+    22,
+    33
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "pollution_percent": [
+    0,
+    5,
+    10,
+    20
+  ],
+  "methods": [
+    "GAR",
+    "Scale-GAR",
+    "H-GAR",
+    "MH-GAR"
+  ],
+  "approved_new_runs": 160,
+  "alpha": 0.2,
+  "huber_kappa": 2.0,
+  "gamma_calibration": "sum_b n_b Huber_Rdiff_b / sum_b n_b original_Rdiff_b, pre-epsilon, same initial model and first epoch fixed training batches",
+  "gamma_tolerance_absolute": 1e-10,
+  "gamma_tolerance_relative": 1e-06,
+  "epochs": 100,
+  "batch_size": 256,
+  "drop_last": true,
+  "optimizer": "SGD",
+  "learning_rate": 0.1,
+  "momentum": 0.9,
+  "weight_decay": 0.0001,
+  "scheduler": {
+    "name": "MultiStepLR",
+    "milestones": [
+      50,
+      75
+    ],
+    "gamma": 0.1
+  },
+  "checkpoint_selection": "clean validation MAE",
+  "test_set_used": false,
+  "pollution_artifacts_reused": true,
+  "hyperparameter_search": false
+}

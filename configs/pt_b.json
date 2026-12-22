@@ -1,0 +1,121 @@
+{
+  "approval_id": "D-010",
+  "continuation_approval_id": "D-010",
+  "error_metric_policy": "Preserve finite float32 results; on finite-input error arithmetic overflow cast both operands to float64 before subtraction and square, log fallback.",
+  "candidate_failure_policy": "Terminate confirmed numerical failure only; preserve audited pre-failure epoch candidates, replay remaining iterator RNG, continue plan. System/data/resource exceptions stop batch.",
+  "constant_correlation_policy": "Finite exactly constant predictions with nonconstant truth: null correlation with evidence; skip only that metric. Other nonfinite values follow candidate_failure_policy.",
+  "methods": [
+    "Huber",
+    "Focal-MAE",
+    "Focal-MSE",
+    "RankSim",
+    "RNC",
+    "ConR"
+  ],
+  "learning_rates": [
+    0.1,
+    0.01,
+    0.001,
+    0.0001,
+    1e-05
+  ],
+  "weight_decays": [
+    0.001,
+    0.0001,
+    1e-05
+  ],
+  "parameters": {
+    "Huber": [
+      0.25,
+      1,
+      4
+    ],
+    "Focal-MAE": [
+      0.25,
+      1,
+      4
+    ],
+    "Focal-MSE": [
+      0.25,
+      1,
+      4
+    ],
+    "RankSim": [
+      0.5,
+      1,
+      2
+    ],
+    "RNC": [
+      1,
+      2,
+      4
+    ],
+    "ConR": [
+      0.2,
+      1,
+      4
+    ]
+  },
+  "seed": 123,
+  "folds": 5,
+  "epochs": 100,
+  "batch_size": 256,
+  "momentum": 0.9,
+  "milestones": [
+    50,
+    75
+  ],
+  "gamma": 0.1,
+  "cpu_threads": 4,
+  "interop_threads": 1,
+  "workers": 0,
+  "startup_available_gib": 3.0,
+  "stop_available_gib": 2.0,
+  "max_training_seconds": 129600,
+  "max_artifact_bytes": 64424509440,
+  "test_rng_policy": "consume one int64 CPU random draw per epoch, matching sealed sequential test iterator base seed",
+  "tie_rule": "first candidate in method/WD/LR/fold/trajectory/epoch order; strict comparisons using unrounded metrics",
+  "preprocessing": "Author full 5875-row float64 X mean/std (ddof=0), then ids[1175:] and float32. Raw Total column only.",
+  "comparison_level": "T. Validation and sealed feature statistics used. No verified subject or temporal separation.",
+  "dataset": "parkinson-total",
+  "target_index": 1,
+  "unit": "Total UPDRS points",
+  "model": [
+    19,
+    128,
+    256,
+    128,
+    64,
+    1
+  ],
+  "activation": "ELU",
+  "steps_per_epoch": 14,
+  "validation_batches": [
+    256,
+    256,
+    256,
+    172
+  ],
+  "volume_floor_gib": 16,
+  "reserve_mib": 64,
+  "author_sha256": {
+    "original/GAR/models.py": "a39567fec99c584aecbe29d41db058434bf74c6e3116dd5304bfc8c3ea5365b1",
+    "original/GAR/loss.py": "53243d91e8702a3857f72503698ee880f1e91c4053d996b5373e32e00eefcb04",
+    "original/GAR/main.py": "2859959b27010d93ee7a12cb321dc10735bc8624660547c06126e05c2e80ec13",
+    "original/GAR/utils.py": "a9f31b62d203dd66ee8a20b0ddf069ff30b4395af9c373b85870bdd98ef8e22c"
+  },
+  "development_sha256": "6f4ea3da8f0ac2a7644314dd3717e83be718271de053726dcbf022721e6802d3",
+  "validation_ids_sha256": [
+    "c688962f7b26e2c538b27106cd698ff58bbee86bfd064fa4a79a4b3efb670b84",
+    "15fe361b6bcdcd491cb90972ef5ff54f5c09f7af7957249c87cd3be16d12de21",
+    "831f29bed909279c930f43029cb8bde558da1392e0f9da7e90cba59dde3be907",
+    "d24b86c17983d5a2741136b8b68339f7b331903bf443610739566f476e11bbb7",
+    "5ba9ae24784886b94db22ae38177c2ba40d5fabe2e51903d54b20e90025aef6b"
+  ],
+  "rank_python_rng": "Fresh unseeded Python state per author RankSim invocation, archived before training. Restore these states for replay, including tied-label draws on failed epochs.",
+  "rnc_schedule": "1-50 RnCLoss(feature,target); 51-100 MAE(prediction,target); same optimizer, scheduler and all 100 validation epochs.",
+  "batch": "PT-b",
+  "accepted_pt_a_sha256": "e2eaeb6ef2b11776c06117f28f90846a1d33097c27d455106ceaceffcb1879c6",
+  "checkpoint_slots": 5,
+  "checkpoint_policy": "Per fit: write a free slot only on a strict improvement. Retain all committed winners. Log every validation prediction (float32) in original order. Atomic recovery state per committed epoch."
+}

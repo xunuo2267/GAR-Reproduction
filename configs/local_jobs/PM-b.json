@@ -1,0 +1,38 @@
+{
+  "job": "PM-b",
+  "approval": "D-013M",
+  "approval_training": "D-011",
+  "approval_clock": "D-012",
+  "directory": "results/A/PM-b/paper5",
+  "lock": "results/A/PM-a/paper5/sequence.lock",
+  "segment_prefix": "pm_b_d011_r",
+  "startup_gib": 2,
+  "stable_seconds": 15,
+  "stop_gib": 1,
+  "low_seconds": 5,
+  "critical_available_gib": 0.5,
+  "startup_commit_free_gib": 3,
+  "critical_commit_free_gib": 1,
+  "page_window_seconds": 15,
+  "page_limit_sec": 4096,
+  "max_artifact_bytes": 12884901888,
+  "max_training_seconds": 108000,
+  "volume_floor_gib": 16,
+  "reserve_mib": 64,
+  "expected": 1350,
+  "slots": 120,
+  "worker": "experiments/run_local_pm.py",
+  "audit": "experiments/audit_pm_b.py",
+  "final_steps": [
+    [
+      "merge",
+      "experiments/merge_pm.py",
+      "nine_audit/SELECTION_AUDIT.json"
+    ],
+    [
+      "compare",
+      "experiments/compare_parkinson.py",
+      "comparison/comparison.json"
+    ]
+  ]
+}

@@ -1,0 +1,11 @@
+# Historical Windows x64 CPU environment, Python 3.8.5.
+# The CPU wheel is available from the official PyTorch index.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.0.0+cpu
+numpy==1.19.2
+scipy==1.5.2
+scikit-learn==0.23.2
+pandas==1.1.3
+psutil==5.7.2
+matplotlib==3.3.2
+pyparsing==2.4.7

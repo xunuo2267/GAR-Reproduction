@@ -1,0 +1,10 @@
+method,planned,completed,failed,retained_epochs,uncommitted_epochs,valid_epochs,selected_from_failure
+MAE,225,224,1,38,62,22438,0
+MSE,225,139,86,160,8440,14060,0
+Huber,225,218,7,151,549,21951,0
+Focal-MAE,225,222,3,110,190,22310,0
+Focal-MSE,225,139,86,195,8405,14095,0
+RankSim,225,154,71,94,7006,15494,0
+RNC,225,225,0,0,0,22500,0
+ConR,225,224,1,4,96,22404,0
+GAR,225,225,0,0,0,22500,0

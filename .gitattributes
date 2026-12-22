@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.json -text
+configs/** -text
+*.tsv -text
+*.csv -text
+*.jsonl -text
+*.png binary
+*.zip binary
+*.npz binary

@@ -1,0 +1,29 @@
+{
+  "experiment_id": "EXP-005-Stage-D",
+  "scope": "read-only posthoc shift and gradient mechanism diagnostics",
+  "optimizer_step_allowed": false,
+  "test_set_allowed": false,
+  "folds": [
+    0,
+    1
+  ],
+  "pollution_percent": [
+    10,
+    20
+  ],
+  "methods": [
+    "GAR",
+    "Scale-GAR",
+    "H-GAR"
+  ],
+  "posthoc_shift": "median(current observed train labels - checkpoint train predictions)",
+  "shift_source": "training fold observed labels and training features only",
+  "validation_usage": "evaluation of frozen checkpoint before/after shift only",
+  "fixed_batch": "first DataLoader batch from Stage B seed=11, batch_size=256, drop_last=true",
+  "shift_gradient_points": [
+    "c=0",
+    "c=train_residual_median"
+  ],
+  "common_parameter_comparison": "apply all three losses to the same GAR best checkpoint and same fixed training batch for each fold and pollution rate",
+  "reference_clean_model": "same fold and method Stage B 0% best checkpoint"
+}

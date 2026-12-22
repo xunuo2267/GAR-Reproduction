@@ -1,0 +1,62 @@
+{
+  "experiment_id": "EXP-005-Stage-A",
+  "test_evaluation_enabled": false,
+  "source": {
+    "dataset": "UCI Concrete Compressive Strength, id=165",
+    "raw_csv_sha256": "8D4B15B6FC68CD932D745CBD663D5CEAE66DD54422E99C1E4865F2936AB7E2AF",
+    "outer_split_seed": 123,
+    "outer_train_count": 824,
+    "outer_test_count": 206,
+    "fold_policy": "KFold(n_splits=5, shuffle=False) over historical outer train order; StandardScaler fit only on current fold train raw X"
+  },
+  "candidate": {
+    "methods": [
+      "GAR",
+      "Scale-GAR",
+      "H-GAR"
+    ],
+    "folds": [
+      0,
+      1
+    ],
+    "training_seed": 11,
+    "pollution_rates": [
+      0.0,
+      0.1,
+      0.2
+    ],
+    "pollution_seed_formula": "51000 + 100*fold + integer_percent_rate",
+    "pollution_count_rule": "floor(rate * fold_train_size)",
+    "pollution_rule": "select current training-fold positions without replacement; independent equiprobable +/- 5*clean_fold_label_scale; one saved artifact shared by all methods",
+    "clean_label_scale": "(Q0.75-Q0.25)/1.349 on clean current fold training labels",
+    "zero_scale_fallback": "clean current fold population standard deviation; if zero, 1 MPa; log fallback",
+    "huber_kappa": 2.0,
+    "alpha": 0.2,
+    "alpha_provenance": "frozen Wine EXP-004 transfer value, not selected on CCS validation",
+    "scale_gamma": "initial same-model same-batch sample-weighted pre-epsilon H-GAR/original Rdiff ratio; frozen through training",
+    "gamma_calibration_batch_policy": "first epoch torch DataLoader shuffle seed 11, batch 256, drop_last true; training fold only",
+    "checkpoint_selection": "clean validation MAE only"
+  },
+  "training": {
+    "model": "8-16-32-16-8-1 ELU MLP from original/GAR/models.py",
+    "optimizer": "SGD",
+    "learning_rate": 0.1,
+    "momentum": 0.9,
+    "weight_decay": 0.0001,
+    "epochs": 100,
+    "batch_size": 256,
+    "train_drop_last": true,
+    "scheduler": "MultiStepLR",
+    "milestones": [
+      50,
+      75
+    ],
+    "scheduler_gamma": 0.1,
+    "scheduler_step_timing": "end of each epoch",
+    "device": "cpu",
+    "historical_num_workers_windows": 0,
+    "optimizer_steps_per_run_if_approved": 200,
+    "planned_runs": 18
+  },
+  "stage_b_learning_rate_decision": "0.1 frozen before Stage B training; prior CCS records only"
+}

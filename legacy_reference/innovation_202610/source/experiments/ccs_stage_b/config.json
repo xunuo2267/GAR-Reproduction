@@ -1,0 +1,39 @@
+{
+  "experiment_id": "EXP-005-Stage-B",
+  "scientific_decision": "Stage A accepted; CCS initial learning rate 0.1 frozen from prior CCS evidence, not tuned on EXP-005 validation/test",
+  "dataset": "CCS UCI id=165 raw CSV",
+  "methods": [
+    "GAR",
+    "Scale-GAR",
+    "H-GAR"
+  ],
+  "folds": [
+    0,
+    1
+  ],
+  "pollution_percent": [
+    0,
+    10,
+    20
+  ],
+  "training_seed": 11,
+  "planned_runs": 18,
+  "epochs": 100,
+  "batch_size": 256,
+  "drop_last": true,
+  "optimizer": "SGD",
+  "initial_learning_rate": 0.1,
+  "momentum": 0.9,
+  "weight_decay": 0.0001,
+  "scheduler": "MultiStepLR",
+  "milestones": [
+    50,
+    75
+  ],
+  "scheduler_gamma": 0.1,
+  "alpha": 0.2,
+  "huber_kappa": 2.0,
+  "checkpoint_selection": "clean validation MAE",
+  "test_set_policy": "parse input features for duplicate-vector audit only; never parse test target or evaluate test predictions",
+  "stop_policy": "stop immediately on nonfinite loss, gradient, parameters, calibration or shared-artifact inconsistency; no parameter adjustment"
+}
