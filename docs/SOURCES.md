@@ -2,7 +2,7 @@
 
 ## 论文和代码
 
-- 原文为 Zhu、Yang 与 Jerby 的 [Gradient Aligned Regression via Pairwise Losses，ICML 2025](https://proceedings.mlr.press/v267/zhu25x.html)。[原文 PDF](https://proceedings.mlr.press/v267/zhu25x/zhu25x.pdf) 的表 1、表 4 对应 [ccs_table1.json](../configs/ccs_table1.json)。该文件中的 `docs/papers/zhu25x.pdf` 是原始来源标识。复算汇总无需 PDF，若自备 PDF，冻结程序会检查配置中记录的摘要。
+- 原文为 Zhu、Yang 与 Jerby 的 [Gradient Aligned Regression via Pairwise Losses，ICML 2025](https://proceedings.mlr.press/v267/zhu25x.html)。[原文 PDF](https://raw.githubusercontent.com/mlresearch/v267/main/assets/zhu25x/zhu25x.pdf) 的表 1、表 4 对应 [ccs_table1.json](../configs/ccs_table1.json)。该文件中的 `docs/papers/zhu25x.pdf` 是原始来源标识。复算汇总无需 PDF，若自备 PDF，冻结程序会检查配置中记录的摘要。
 - 作者仓库 [DixianZhu/GAR](https://github.com/DixianZhu/GAR) 固定在 [981c33cc589bd58559ea162b6cb7e4d42cbf3338](https://github.com/DixianZhu/GAR/tree/981c33cc589bd58559ea162b6cb7e4d42cbf3338)。已核对本地 Git 对象。该提交根目录未见 LICENSE，README 未给出整库再分发许可。遵循 [GitHub 对无许可仓库的说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)。本项目提供独立实验代码、参数、分析和获取工具，未附作者文件、上游数据缓存或笔记本。
 - 本项目未指定开放源代码许可证。公开阅览与二次分发的条件应分别确认。数据、作者代码、依赖和本项目自编内容各自适用其权利人的条款。使用已发表的结果请同时注明原论文和数据来源。
 
